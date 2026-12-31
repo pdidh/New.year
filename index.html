@@ -1,0 +1,347 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>-seorin- | HAPPY NEW YEAR 2027</title>
+
+<style>
+*{
+ box-sizing:border-box;
+}
+
+body{
+ margin:0;
+ min-height:100vh;
+ padding:35px 18px;
+ font-family:Arial,sans-serif;
+ text-align:center;
+ color:#183b59;
+ background:
+ radial-gradient(ellipse at 50% 110%,#fff 0%,transparent 48%),
+ radial-gradient(ellipse at 10% 70%,#dceeff 0%,transparent 35%),
+ radial-gradient(ellipse at 90% 35%,#fff 0%,transparent 35%),
+ linear-gradient(180deg,#397db9,#9cc9e8 55%,#e3f1fa);
+ background-attachment:fixed;
+}
+
+.container{
+ max-width:650px;
+ margin:auto;
+}
+
+.year{
+ margin-top:65px;
+ font-size:clamp(75px,18vw,125px);
+ font-weight:900;
+ letter-spacing:5px;
+ color:#d9f7ff;
+ text-shadow:
+ 0 0 5px #fff,
+ 0 0 15px #8deaff,
+ 0 0 35px #45cfff,
+ 0 0 65px #45cfff;
+}
+
+.heading{
+ margin-top:5px;
+ font-size:clamp(38px,10vw,65px);
+ font-weight:900;
+ letter-spacing:5px;
+ color:#183b59;
+ text-shadow:
+ 0 0 5px #fff,
+ 0 0 12px #6d9fbd,
+ 0 0 25px #315c7b;
+}
+
+.english{
+ margin-top:15px;
+ font-size:12px;
+ letter-spacing:7px;
+ color:#e6f7ff;
+ text-shadow:0 2px 8px #416987;
+}
+
+.brand{
+ margin-top:18px;
+ font-size:15px;
+ letter-spacing:8px;
+ color:#234d6c;
+ text-shadow:0 0 10px #fff;
+}
+
+.panel{
+ margin:65px auto 0;
+ padding:25px 20px;
+ max-width:430px;
+ border:1px solid rgba(255,255,255,.75);
+ border-radius:22px;
+ background:rgba(255,255,255,.3);
+ backdrop-filter:blur(14px);
+ box-shadow:0 10px 35px #315b7830;
+}
+
+.btn{
+ width:100%;
+ padding:15px;
+ margin:8px 0;
+ border:1px solid #b8d9ec;
+ border-radius:12px;
+ background:rgba(255,255,255,.85);
+ color:#234d6c;
+ font-size:15px;
+ font-weight:bold;
+ cursor:pointer;
+}
+
+.btn:active{
+ transform:scale(.97);
+}
+
+#timer{
+ display:none;
+ margin:18px 0;
+ font-size:22px;
+ font-weight:bold;
+ color:#183b59;
+ text-shadow:0 2px 10px #fff;
+}
+
+.section{
+ display:none;
+ margin-top:18px;
+}
+
+input{
+ width:100%;
+ padding:14px;
+ border:1px solid #b8d9ec;
+ border-radius:10px;
+ outline:none;
+ font-size:15px;
+ color:#183b59;
+ background:white;
+}
+
+input:focus{
+ box-shadow:0 0 10px #8deaff;
+}
+
+.message{
+ padding:14px;
+ margin:10px 0;
+ border-radius:12px;
+ background:rgba(255,255,255,.7);
+ color:#183b59;
+ font-weight:bold;
+ overflow-wrap:anywhere;
+ text-align:left;
+ box-shadow:0 3px 12px #315b7820;
+}
+
+.message small{
+ display:block;
+ margin-top:7px;
+ color:#64839b;
+ font-size:11px;
+ font-weight:normal;
+}
+
+.collection-title{
+ font-size:15px;
+ letter-spacing:2px;
+ color:#234d6c;
+ margin:15px 0;
+}
+
+.empty{
+ color:#52738b;
+ font-size:13px;
+ padding:20px;
+}
+
+footer{
+ margin-top:55px;
+ font-size:12px;
+ letter-spacing:6px;
+ color:#234d6c;
+ text-shadow:0 2px 10px #fff;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+ <div class="year">2027!!</div>
+ <div class="heading">새해 축하</div>
+ <div class="english">HAPPY NEW YEAR</div>
+ <div class="brand">-seorin-</div>
+
+ <div class="panel">
+
+  <button class="btn" onclick="toggleSection('timer')">
+   새해 시간 보기
+  </button>
+
+  <div id="timer"></div>
+
+  <button class="btn" onclick="toggleSection('write')">
+   새해 축하 글씨 적기
+  </button>
+
+  <div class="section" id="write">
+
+   <input
+    id="message"
+    maxlength="100"
+    placeholder="새해 축하 메시지를 적어보세요"
+   >
+
+   <button class="btn" onclick="makeMessage()">
+    축하 글씨 등록
+   </button>
+
+   <div id="preview"></div>
+  </div>
+
+  <button class="btn" onclick="toggleSection('collection')">
+   새해 축하 글씨 모음집
+  </button>
+
+  <div class="section" id="collection">
+   <div class="collection-title">
+    NEW YEAR MESSAGE COLLECTION
+   </div>
+   <div id="collectionList"></div>
+  </div>
+
+ </div>
+
+ <footer>-seorin-</footer>
+
+</div>
+
+<script>
+
+const target=new Date("2027-01-01T00:00:00+09:00");
+
+function updateTimer(){
+
+ const timer=document.getElementById("timer");
+ const diff=target-new Date();
+
+ if(diff<=0){
+  timer.innerText="HAPPY NEW YEAR 2027!!";
+  return;
+ }
+
+ const days=Math.floor(diff/86400000);
+ const hours=Math.floor(diff/3600000)%24;
+ const minutes=Math.floor(diff/60000)%60;
+ const seconds=Math.floor(diff/1000)%60;
+
+ timer.innerText=
+ `${days}일 ${hours}시간 ${minutes}분 ${seconds}초`;
+
+}
+
+setInterval(updateTimer,1000);
+updateTimer();
+
+function toggleSection(id){
+
+ const area=document.getElementById(id);
+
+ area.style.display=
+ area.style.display==="block"?"none":"block";
+
+ if(id==="collection"){
+  renderCollection();
+ }
+
+}
+
+function getMessages(){
+
+ try{
+  return JSON.parse(
+   localStorage.getItem("newyear_messages")||"[]"
+  );
+ }catch{
+  return [];
+ }
+
+}
+
+function makeMessage(){
+
+ const input=document.getElementById("message");
+ const value=input.value.trim();
+
+ if(!value){
+  alert("축하 메시지를 입력해 주세요!");
+  return;
+ }
+
+ const messages=getMessages();
+
+ messages.unshift({
+  text:value,
+  date:new Date().toLocaleString("ko-KR")
+ });
+
+ localStorage.setItem(
+  "newyear_messages",
+  JSON.stringify(messages)
+ );
+
+ input.value="";
+
+ document.getElementById("preview").innerText=
+ "축하 메시지가 등록되었습니다!";
+
+ renderCollection();
+
+}
+
+function renderCollection(){
+
+ const list=document.getElementById("collectionList");
+ const messages=getMessages();
+
+ list.innerHTML="";
+
+ if(messages.length===0){
+  list.innerHTML=
+   '<div class="empty">아직 등록된 축하 메시지가 없습니다.</div>';
+  return;
+ }
+
+ messages.forEach(message=>{
+
+  const item=document.createElement("div");
+  item.className="message";
+
+  const content=document.createElement("div");
+  content.textContent=message.text;
+
+  const date=document.createElement("small");
+  date.textContent=message.date;
+
+  item.appendChild(content);
+  item.appendChild(date);
+
+  list.appendChild(item);
+
+ });
+
+}
+
+</script>
+
+</body>
+</html>
